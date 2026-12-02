@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rekap Petugas Natal 2026 - Katedral Jakarta</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="title-wrap">
+        <span class="badge-year">NATAL 2026</span>
+        <h1>Rekap &amp; Daftar Petugas Natal</h1>
+        <p class="subtitle">Ringkasan Jumlah Petugas per Kelompok &amp; Jadwal Tugas</p>
+      </div>
+      <div class="header-actions">
+        <button id="btn-auth" class="btn btn-outline" type="button">🔒 Login PIC/Admin</button>
+        <button id="btn-sync" class="btn btn-gold" type="button" title="Ambil data terbaru (Maks 10x/hari)">🔄 Sinkron Data</button>
+      </div>
+    </div>
+    <div class="sync-bar" id="sync-status">Memuat data petugas...</div>
+  </header>
+
+  <main class="container">
+    <!-- Ringkasan Angka Utama -->
+    <section class="kpi-grid" aria-label="Ringkasan Jumlah">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Petugas (Tampil)</span>
+        <strong class="kpi-value" id="kpi-total-orang">0</strong>
+        <span class="kpi-sub" id="kpi-total-baris">0 entri data</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Kelompok Terisi</span>
+        <strong class="kpi-value" id="kpi-kelompok-aktif">0 / 18</strong>
+        <span class="kpi-sub">Seksi &amp; Subseksi</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Sesi / Jadwal Aktif</span>
+        <strong class="kpi-value" id="kpi-jadwal-aktif">0 / 8</strong>
+        <span class="kpi-sub">Pengakuan Dosa – Pontifikal</span>
+      </div>
+    </section>
+
+    <!-- Panel Filter -->
+    <section class="filter-panel">
+      <div class="filter-header">
+        <h2>Filter Data</h2>
+        <button id="btn-reset-filter" class="btn btn-text" type="button">Reset Filter</button>
+      </div>
+      <div class="filter-grid">
+        <div class="form-group">
+          <label for="filter-event">1. Event</label>
+          <select id="filter-event">
+            <option value="">Semua Event</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="filter-waktu">2. Hari &amp; Jam</label>
+          <select id="filter-waktu">
+            <option value="">Semua Hari &amp; Jam</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="filter-kelompok">3. Kelompok / Tim</label>
+          <select id="filter-kelompok">
+            <option value="">Semua Kelompok (18 Tim)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="filter-search">4. Cari Nama Petugas / PIC</label>
+          <input type="text" id="filter-search" placeholder="Ketik nama petugas..." />
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab Navigasi -->
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-rekap" role="tab" aria-selected="true">📊 Matriks Jumlah Orang</button>
+      <button class="tab-btn" data-tab="tab-detail" role="tab" aria-selected="false">📋 Daftar Nama Petugas</button>
+    </nav>
+
+    <!-- Tab 1: Matriks Rekap Jumlah Orang per Tim & Event -->
+    <section id="tab-rekap" class="tab-content active">
+      <div class="card">
+        <div class="card-head">
+          <h3>Jumlah Orang per Kelompok &amp; Jadwal</h3>
+          <span class="hint">Geser tabel ke samping pada layar HP</span>
+        </div>
+        <div class="table-responsive">
+          <table id="table-matriks">
+            <thead></thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Daftar Nama Petugas Terfilter -->
+    <section id="tab-detail" class="tab-content">
+      <div class="card">
+        <div class="card-head">
+          <h3>Rincian Nama Petugas</h3>
+          <span id="detail-count-badge" class="badge-count">0 orang</span>
+        </div>
+        <div id="detail-accordion-list" class="accordion-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Login untuk melihat No HP -->
+  <div id="modal-login" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>Akses Kontak PIC &amp; Petugas</h3>
+      <p>Masukkan kredensial panitia untuk menampilkan nomor WhatsApp/HP.</p>
+      <form id="form-login">
+        <div class="form-group">
+          <label for="login-user">Username</label>
+          <input type="text" id="login-user" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="login-pass">Password</label>
+          <input type="password" id="login-pass" required autocomplete="current-password" />
+        </div>
+        <div id="login-error" class="error-msg hidden">Username atau password salah.</div>
+        <div class="modal-actions">
+          <button type="button" id="btn-close-modal" class="btn btn-outline">Batal</button>
+          <button type="submit" class="btn btn-primary">Masuk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Notifikasi Kustom -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
